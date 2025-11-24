@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Sunset Suites — Hotel Booking</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="wrap">
+        <h1>Sunset Suites</h1>
+        <nav>
+          <button id="roomsBtn" class="nav-btn">Rooms</button>
+          <button id="bookBtn" class="nav-btn">New Booking</button>
+          <button id="myBookingsBtn" class="nav-btn">Bookings</button>
+        </nav>
+        <div class="auth-block" id="authBlock"></div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="roomsSection" class="grid"></section>
+
+      <section id="formSection" class="card hidden">
+        <h2>New Booking</h2>
+        <form id="bookingForm">
+          <label>Guest Name <input id="guestName" required /></label>
+          <label>Guest Email <input id="guestEmail" type="email" required /></label>
+          <label>Room <select id="roomSelect"></select></label>
+          <label>Check-in <input id="checkIn" type="datetime-local" required /></label>
+          <label>Check-out <input id="checkOut" type="datetime-local" required /></label>
+          <div class="actions">
+            <button type="submit" class="btn">Book Now</button>
+            <button id="backBtn" type="button" class="btn ghost">Back</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="bookingsSection" class="card hidden">
+        <h2>Your Bookings</h2>
+        <div id="bookingsList"></div>
+      </section>
+
+      <section id="loginSection" class="card hidden">
+        <h2>Login / Register</h2>
+        <form id="authForm">
+          <label>Name (for register) <input id="authName" /></label>
+          <label>Email <input id="authEmail" type="email" required /></label>
+          <label>Password <input id="authPassword" type="password" required /></label>
+          <div class="actions">
+            <button id="loginBtn" type="button" class="btn">Login</button>
+            <button id="registerBtn" type="button" class="btn ghost">Register</button>
+          </div>
+        </form>
+      </section>
+
+      <div id="toast" class="toast hidden"></div>
+    </main>
+
+    <footer class="footer">© <span id="year"></span> Sunset Suites</footer>
+  </div>
+
+  <script src="https://cdn.socket.io/4.7.0/socket.io.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
